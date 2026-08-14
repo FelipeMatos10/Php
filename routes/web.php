@@ -5,7 +5,12 @@ use App\Http\Controllers\MusicaController;
 use App\Http\Controllers\PostController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\ComentarioController;
 
+Route::middleware(['auth'])->group(function () {
+    Route::post('/comentarios', [ComentarioController::class, 'store'])->name('comentarios.store');
+    Route::delete('/comentarios/{comentario}', [ComentarioController::class, 'destroy'])->name('comentarios.destroy');
+});
 // Redireciona a página raiz para a listagem de álbuns
 Route::get('/', function () {
     return redirect()->route('albuns.index');
@@ -32,5 +37,6 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
     Route::resource('posts', PostController::class);
 });
+
 
 require __DIR__.'/auth.php';

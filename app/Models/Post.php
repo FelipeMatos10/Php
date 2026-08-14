@@ -18,7 +18,9 @@ class Post extends Model
         'conteudo',
     ];
 
-
+    public function comentarios() {
+    return $this->hasMany(Comentario::class);
+    }
     public function user()
     {
         return $this->belongsTo(User::class, 'user_id');
